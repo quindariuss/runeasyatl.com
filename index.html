@@ -10,11 +10,19 @@
                 }
         }
         </style>
+        <script>
+                fetch('logo.svg')
+                        .then(result => result.text())
+                        .then(svg => {
+                                console.log(svg)
+                        })
+        </script>
         <body>
                 <main>
                         <h1>
                                 Run Easy
                         </h1>
+                        <img src"logo.svg"/>
                 </main>
         </body>
 </html>
