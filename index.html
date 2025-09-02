@@ -21,7 +21,13 @@
                         display: block;
                         text-decoration: none;
                 }
+          :root { --logo-fill: #222222; }
+
+          #logo svg path {
+            fill: var(--logo-fill);
+          }
         @media (prefers-color-scheme: dark) {
+                :root { --logo-fill: ghostwhite; }
                 * {
                         color: ghostwhite;
                         background: #222222;
