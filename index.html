@@ -63,6 +63,7 @@
     .then(res => res.text())
     .then(svg => {
       document.getElementById('logo').innerHTML = svg;
+      document.getElementById('logo').alt = "Run Easy Logo";
     });
 </script>
         <body>
