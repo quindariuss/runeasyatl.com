@@ -62,7 +62,22 @@
         <body>
                 <main>
                         <input type="file" multiple> 
-                        <button>Upload</button>
+                        <button onclick="upload()"> Upload </button>
+                        <script>
+                                async function upload() {
+                                        const input = doucment.querySelector('input[type="file"]')
+
+                                        for (const file of input.files) {
+                                                const response = await fetch('https://runeasyatl.com/api/upload/' 
+                                                        + encodeURIComponent(file.name), {
+                                                        method: 'POST', 
+                                                        body: file}
+                                                )
+                                                console.log(file.name, await response.text())
+                                        }
+                                        alert("Files Uploaded")
+                                }
+                        </script>
                 </main>
         </body>
 </html>
