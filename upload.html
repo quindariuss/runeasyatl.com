@@ -65,7 +65,7 @@
                         <button onclick="upload()"> Upload </button>
                         <script>
                                 async function upload() {
-                                        const input = doucment.querySelector('input[type="file"]')
+                                        const input = document.querySelector('input[type="file"]')
 
                                         for (const file of input.files) {
                                                 const response = await fetch('https://runeasyatl.com/api/upload/' 
