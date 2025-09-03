@@ -12,7 +12,6 @@
                     <meta name="twitter:title" content="Quin'darius Ali Lyles-Woods" />
                     <meta name="twitter:description" content="Software Engineer" />
                     <meta name="twitter:image" content="link-preview.jpg" />
-        </head>
         <style>
                 footer {
                   text-align: center;
@@ -53,15 +52,7 @@
                 }
         }
         </style>
-
-<script>
-  fetch('logo-clean.svg')
-    .then(res => res.text())
-    .then(svg => {
-      document.getElementById('logo').innerHTML = svg;
-      document.getElementById('logo').alt = "Run Easy Logo";
-    });
-</script>
+        </head>
         <body>
                 <main>
                         <div id="logo"></div>
@@ -86,4 +77,12 @@
                         Thursday @ Park Tavern
                 </footer>
         </body>
+<script>
+  fetch('logo-clean.svg')
+    .then(res => res.text())
+    .then(svg => {
+      document.getElementById('logo').innerHTML = svg;
+      document.getElementById('logo').alt = "Run Easy Logo";
+    });
+</script>
 </html>
