@@ -21,18 +21,19 @@
                         background: ghostwhite;
                         margin: auto;
                 }
-.gallery {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;              /* space between photos */
+        .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;   /* space between photos */
 }
 
 .gallery img {
-  flex: 1 1 calc(25% - 8px);  /* 4 columns */
-  max-width: calc(25% - 8px);
+  width: 100%;
   height: auto;
+  display: block;
+  object-fit: cover; /* keeps images neat if you crop */
 }
-        @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
                 * {
                         color: ghostwhite;
                         background: #222222;
