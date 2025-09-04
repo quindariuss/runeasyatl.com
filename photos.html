@@ -55,7 +55,7 @@
             if (file.endsWith(".jpg") || file.endsWith(".jpeg") || file.endsWith(".png")) {
               const img = document.createElement("img");
               img.src = "/photo/" + file; // assuming your Swift server serves them at /photos/filename
-              img.width = "100%";
+              img.width = 200;
               gallery.appendChild(img);
             } else {
               // for non-images just log
