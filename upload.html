@@ -96,54 +96,54 @@
     </footer>
 
     <script>
-      // Footer year
-      document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-      async function upload() {
-        const input = document.getElementById("file-input");
-        const btn = document.getElementById("upload-btn");
-        const status = document.getElementById("status");
-        const results = document.getElementById("results");
+  async function upload() {
+    const input = document.getElementById("file-input");
+    const btn = document.getElementById("upload-btn");
+    const status = document.getElementById("status");
+    const results = document.getElementById("results");
 
-        if (!input.files || input.files.length === 0) {
-          alert("Pick at least one file.");
-          return;
-        }
+    if (!input.files || input.files.length === 0) {
+      alert("Pick at least one file.");
+      return;
+    }
 
-        btn.disabled = true;
-        status.textContent = "Uploading…";
-        results.innerHTML = "";
+    btn.disabled = true;
+    status.textContent = "Uploading…";
+    results.innerHTML = "";
 
-        const files = Array.from(input.files);
+    const files = Array.from(input.files);
+    const startAll = performance.now();
 
-        // Upload concurrently; backend should accept raw body + ?filename=
-        const uploads = files.map(async (file) => {
-          const url = `/api/upload?filename=${encodeURIComponent(file.name)}`;
-          try {
-            const res = await fetch(url, { method: "POST", body: file });
-            const text = await res.text();
-            return { file: file.name, ok: res.ok, message: text || (res.ok ? "OK" : "Failed") };
-          } catch (e) {
-            return { file: file.name, ok: false, message: e.message || "Network error" };
-          }
-        });
+    // Upload each file sequentially to measure its time
+    const timings = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const startFile = performance.now();
 
-        const outcomes = await Promise.all(uploads);
+      const url = `/api/upload?filename=${encodeURIComponent(file.name)}`;
+      await fetch(url, { method: "POST", body: file });
 
-        const okCount = outcomes.filter(o => o.ok).length;
-        const failCount = outcomes.length - okCount;
+      const endFile = performance.now();
+      timings.push(((endFile - startFile) / 1000).toFixed(2));
+    }
 
-        status.textContent = `Done: ${okCount} succeeded, ${failCount} failed.`;
+    const endAll = performance.now();
+    const totalSeconds = ((endAll - startAll) / 1000).toFixed(2);
 
-        outcomes.forEach(o => {
-          const li = document.createElement("li");
-          li.textContent = `${o.ok ? "✅" : "❌"} ${o.file} — ${o.message}`;
-          results.appendChild(li);
-        });
+    // Summary
+    status.textContent = `Uploaded: ${files.length} photos in ${totalSeconds} seconds`;
 
-        btn.disabled = false;
-      }
-    </script>
+    // Per-photo timings
+    results.innerHTML = timings
+      .map((t, i) => `<li>Photo ${i + 1} – ${t} seconds</li>`)
+      .join("");
+
+    btn.disabled = false;
+  }
+</script>
+
   </body>
 </html>
 
