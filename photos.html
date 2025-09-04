@@ -15,10 +15,6 @@
                     <meta name="twitter:image" content="link-preview.jpg" />
         </head>
         <style>
-                footer {
-                  text-align: center;
-                }
-                :root { --logo-fill: #222222; }
                 html {
                         padding-left: 5%;
                         padding-right: 5%;
@@ -28,35 +24,24 @@
                         font: -apple-system-tall-body;
                         background: ghostwhite;
                         margin: auto;
-                        max-width: 80ch;
-                        max-height: 50%;
-                        text-align: center;
                 }
-                a {
-                        display: block;
-                        text-decoration: none;
-                }
-                  body {
-      display: flex;
-      flex-direction: column;  /* Stack header, main, footer vertically */
-    }
-                main {
-                        flex: 1
-                }
-          #logo svg path {
-            fill: var(--logo-fill);
-          }
         @media (prefers-color-scheme: dark) {
-                :root { --logo-fill: ghostwhite; }
                 * {
                         color: ghostwhite;
                         background: #222222;
                 }
-                a {
-                        display: block;
-                        text-decoration: none;
-                }
         }
+        .gallery {
+  column-count: 4;     /* number of columns */
+  column-gap: 12px;    /* space between columns */
+}
+
+.gallery img {
+  width: 100%;
+  display: block;
+  margin-bottom: 12px; /* space between rows */
+}
+
         </style>
 
         <body>
