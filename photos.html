@@ -78,7 +78,7 @@
 
             const img = document.createElement("img");
             // Ensure your server serves raw bytes at /photos/:filename
-            img.src = `/photos/${encodeURIComponent(file)}`;
+            img.src = `/photo/${encodeURIComponent(file)}`;
             img.alt = "";            // decorative; set a real alt if you have titles
             img.loading = "lazy";    // defer offscreen images
             gallery.appendChild(img);
