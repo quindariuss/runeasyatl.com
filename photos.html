@@ -60,37 +60,47 @@
   <body>
     <div id="gallery" class="gallery" aria-live="polite"></div>
 
-    <script>
-      // Fetch the list of files from your backend
-      fetch("/api/photos")
-        .then((res) => {
-          if (!res.ok) throw new Error("Failed to load photo list");
-          return res.json();
-        })
-        .then((files) => {
-          const gallery = document.getElementById("gallery");
-          const exts = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"]);
+  <script>
+  const gallery = document.getElementById("gallery");
+  let files = [];
+  let index = 0;
+  const batchSize = 20; // how many photos to load per scroll
 
-          files.forEach((file) => {
-            const lower = file.toLowerCase();
-            const isImage = [...exts].some((ext) => lower.endsWith(ext));
-            if (!isImage) return;
+  async function loadFiles() {
+    try {
+      const res = await fetch("/api/photos");
+      files = await res.json();
+      loadMore(); // load first batch
+    } catch (err) {
+      console.error("Error fetching photos:", err);
+    }
+  }
 
-            const img = document.createElement("img");
-            // Ensure your server serves raw bytes at /photos/:filename
-            img.src = `/photo/${encodeURIComponent(file)}`;
-            img.alt = "";            // decorative; set a real alt if you have titles
-            img.loading = "lazy";    // defer offscreen images
-            gallery.appendChild(img);
-          });
-        })
-        .catch((err) => {
-          console.error(err);
-          // Optional: show a small inline error
-          const gallery = document.getElementById("gallery");
-          gallery.textContent = "Unable to load photos.";
-        });
-    </script>
-  </body>
+  function loadMore() {
+    const slice = files.slice(index, index + batchSize);
+    slice.forEach(file => {
+      const lower = file.toLowerCase();
+      if (/\.(jpg|jpeg|png|gif|webp|avif)$/i.test(lower)) {
+        const img = document.createElement("img");
+        img.src = `/photos/${encodeURIComponent(file)}`;
+        img.loading = "lazy"; // browser-level lazy load
+        img.alt = "";
+        gallery.appendChild(img);
+      }
+    });
+    index += slice.length;
+  }
+
+  // Observe scroll
+  window.addEventListener("scroll", () => {
+    const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 300;
+    if (nearBottom && index < files.length) {
+      loadMore();
+    }
+  });
+
+  loadFiles();
+</script>
+</body>
 </html>
 
