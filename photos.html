@@ -60,9 +60,28 @@
         </style>
 
         <body>
+                 <div id="gallery"></div>
         </body>
-<script>
-  fetch('api/photos')
-    .then(res => console.log(res.text()))
-</script>
+    <script>
+      // Fetch JSON from your Swift server
+      fetch("api/photos")
+        .then(response => response.json()) // parse JSON
+        .then(files => {
+          const gallery = document.getElementById("gallery");
+
+          files.forEach(file => {
+            // only add images (very basic check)
+            if (file.endsWith(".jpg") || file.endsWith(".jpeg") || file.endsWith(".png")) {
+              const img = document.createElement("img");
+              img.src = "/photos/" + file; // assuming your Swift server serves them at /photos/filename
+              img.width = 200;
+              gallery.appendChild(img);
+            } else {
+              // for non-images just log
+              console.log("Skipping non-image:", file);
+            }
+          });
+        })
+        .catch(err => console.error("Error fetching files:", err));
+    </script>
 </html>
