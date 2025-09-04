@@ -1,82 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html>
-        <head>
-                <meta name="viewport" content="width=device-width, initial-scale=1">
-                    <meta property="og:url" content="runeasyatl.com" />
-                    <meta property="og:title" content="Run Easy" />
-                    <meta property="og:description" content="Run Club" />
-                    <meta property="og:image" content="link-preview.jpg" />
-                    <link rel="image_src" href="link-preview.jpg" />
-                    <meta name="twitter:card" content="summary_large_image" />
-                    <meta name="twitter:url" content="runeasyatl.com" />
-                    <meta name="twitter:creator" content="@quindarius_" />
-                    <meta name="twitter:title" content="Quin'darius Ali Lyles-Woods" />
-                    <meta name="twitter:description" content="Software Engineer" />
-                    <meta name="twitter:image" content="link-preview.jpg" />
-        </head>
-        <style>
-                * { 
-                        color: #222222; 
-                        font: -apple-system-tall-body;
-                        background: ghostwhite;
-                        margin: auto;
-                }
-        .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;   /* space between photos */
-}
+    <title>Run Easy — Gallery</title>
 
-.gallery img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover; /* keeps images neat if you crop */
-}
-@media (prefers-color-scheme: dark) {
-                * {
-                        color: ghostwhite;
-                        background: #222222;
-                }
-                .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;   /* space between photos */
-}
+    <!-- Social -->
+    <meta property="og:url" content="https://runeasyatl.com" />
+    <meta property="og:title" content="Run Easy" />
+    <meta property="og:description" content="Run Club" />
+    <meta property="og:image" content="link-preview.jpg" />
+    <link rel="image_src" href="link-preview.jpg" />
 
-.gallery img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover; /* keeps images neat if you crop */
-}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://runeasyatl.com" />
+    <meta name="twitter:creator" content="@quindarius_" />
+    <meta name="twitter:title" content="Quin'darius Ali Lyles-Woods" />
+    <meta name="twitter:description" content="Software Engineer" />
+    <meta name="twitter:image" content="link-preview.jpg" />
 
-        }
-        </style>
+    <style>
+      /* Base reset */
+      *, *::before, *::after { box-sizing: border-box; }
 
-        <body>
-                 <div id="gallery"></div>
-        </body>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        background: ghostwhite;
+        color: #222;
+        padding: 16px;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body { background: #222; color: ghostwhite; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="gallery" class="gallery" aria-live="polite"></div>
+
     <script>
-      // Fetch JSON from your Swift server
-      fetch("api/photos")
-        .then(response => response.json()) // parse JSON
-        .then(files => {
+      // Fetch the list of files from your backend
+      fetch("/api/photos")
+        .then((res) => {
+          if (!res.ok) throw new Error("Failed to load photo list");
+          return res.json();
+        })
+        .then((files) => {
           const gallery = document.getElementById("gallery");
+          const exts = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"]);
 
-          files.forEach(file => {
-            // only add images (very basic check)
-            if (file.endsWith(".jpg") || file.endsWith(".jpeg") || file.endsWith(".png")) {
-              const img = document.createElement("img");
-              img.src = "/photo/" + file; // assuming your Swift server serves them at /photos/filename
-              img.width = 200;
-              gallery.appendChild(img);
-            } else {
-              // for non-images just log
-              console.log("Skipping non-image:", file);
-            }
+          files.forEach((file) => {
+            const lower = file.toLowerCase();
+            const isImage = [...exts].some((ext) => lower.endsWith(ext));
+            if (!isImage) return;
+
+            const img = document.createElement("img");
+            // Ensure your server serves raw bytes at /photos/:filename
+            img.src = `/photos/${encodeURIComponent(file)}`;
+            img.alt = "";            // decorative; set a real alt if you have titles
+            img.loading = "lazy";    // defer offscreen images
+            gallery.appendChild(img);
           });
         })
-        .catch(err => console.error("Error fetching files:", err));
+        .catch((err) => {
+          console.error(err);
+          // Optional: show a small inline error
+          const gallery = document.getElementById("gallery");
+          gallery.textContent = "Unable to load photos.";
+        });
     </script>
+  </body>
 </html>
+
