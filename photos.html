@@ -83,7 +83,7 @@
       if (/\.(jpg|jpeg|png|gif|webp|avif)$/i.test(lower)) {
         const img = document.createElement("img");
         img.src = `/photo/${encodeURIComponent(file)}`;
-        img.loading = "lazy"; // browser-level lazy load
+        //img.loading = "lazy"; // browser-level lazy load
         img.alt = "";
         gallery.appendChild(img);
       }
