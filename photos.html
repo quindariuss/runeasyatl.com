@@ -73,7 +73,7 @@
             // only add images (very basic check)
             if (file.endsWith(".jpg") || file.endsWith(".jpeg") || file.endsWith(".png")) {
               const img = document.createElement("img");
-              img.src = "/photos/" + file; // assuming your Swift server serves them at /photos/filename
+              img.src = "/photo/" + file; // assuming your Swift server serves them at /photos/filename
               img.width = 200;
               gallery.appendChild(img);
             } else {
